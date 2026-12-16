@@ -148,7 +148,7 @@ export default function PropertyLocationMap({
             >
                 <Marker
                     position={position}
-                    icon={buildMarkerIcon({ fill: '#E41745', scale: 1.84,})}
+                    icon={buildMarkerIcon({ fill: '#E41745', scale: 1.5,})}
                 />
             </GoogleMap>
         </div>
