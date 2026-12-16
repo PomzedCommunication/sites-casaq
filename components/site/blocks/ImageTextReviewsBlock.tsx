@@ -159,7 +159,7 @@ export function ImageTextReviewsBlock({ bloc, previewDomain }: Props) {
                                                 {avis.note !== undefined ? (
                                                     <span>
                                         {avis.nombre_avis !== undefined ? ' | ' : ''}
-                                                        {avis.note.toFixed(1).replace('.', ',')}
+                                                        {Number(avis.note).toFixed(1).replace('.', ',')}
                                     </span>
                                                 ) : null}
                                             </div>
