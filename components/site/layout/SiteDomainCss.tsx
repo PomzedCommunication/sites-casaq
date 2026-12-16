@@ -28,6 +28,7 @@ const SiteCssByDomain: Record<string, React.ComponentType> = {
     'novimmobgerance.ch': NovimmobCss,
     'services.pix-preview.ch': ServicesImmobilierCss,
     'www.services-immobiliers.ch': ServicesImmobilierCss,
+    'services-immobiliers.ch': ServicesImmobilierCss,
 };
 
 type Props = {
