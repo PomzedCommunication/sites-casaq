@@ -3,6 +3,7 @@ type Props = {
 };
 
 export function SiteNotConfigured({ domain }: Props) {
+
     return (
         <main className="site-not-configured">
             <div className="site-not-configured__card">
