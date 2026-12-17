@@ -15,7 +15,7 @@ function normalizeDomain(domain?: string | null): string {
         .toLowerCase()
         .trim()
         .replace(/^https?:\/\//, '')
-        .replace(/^www\./, '')
+        // .replace(/^www\./, '')
         .replace(/\/$/, '');
 }
 

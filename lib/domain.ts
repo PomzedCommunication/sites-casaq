@@ -22,7 +22,7 @@ export function normalizeDomain(host: string): string {
   return host
       .replace(/^https?:\/\//, '')
       .replace(/:\d+$/, '')
-      .replace(/^www\./, '')
+      // .replace(/^www\./, '')
       .toLowerCase()
       .trim();
 }

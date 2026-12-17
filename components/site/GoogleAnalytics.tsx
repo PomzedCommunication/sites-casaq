@@ -24,6 +24,7 @@ function normalizeGoogleAnalyticsId(value?: string | null): string | null {
 export function GoogleAnalytics({ measurementId }: Props) {
     const id = normalizeGoogleAnalyticsId(measurementId);
 
+
     if (!id) {
         return null;
     }
