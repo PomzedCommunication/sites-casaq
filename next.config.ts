@@ -38,6 +38,19 @@ const nextConfig: NextConfig = {
 
 
             // Redirections Services Immobiliers
+
+            {
+                source: '/:path*',
+                has: [
+                    {
+                        type: 'host',
+                        value: 'services-immobiliers.ch',
+                    },
+                ],
+                destination: 'https://www.services-immobiliers.ch/:path*',
+                permanent: true,
+            },
+
             {
                 source: '/vendre-acheter-louer-estimer',
                 has: [
