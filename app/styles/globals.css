@@ -1483,3 +1483,8 @@ img {
 .property-gallery-lightbox__swiper .swiper-button-next{
   display: flex !important;
 }
+
+
+.contain_code{
+  min-height: 60svh;
+}

@@ -34,6 +34,7 @@ import { ImageSimpleBlock } from '@/components/site/blocks/ImageSimpleBlock';
 import { VideoSimpleBlock } from '@/components/site/blocks/VideoSimpleBlock';
 import { DocumentsDownloadBlock } from '@/components/site/blocks/DocumentsDownloadBlock';
 import { LinksCardsBlock } from '@/components/site/blocks/LinksCardsBlock';
+import { ValuationIframe } from '@/components/site/blocks/ValuationIframe';
 
 type Props = {
     site: CasaqSiteConfig;
@@ -56,6 +57,11 @@ export function BlocksRenderer({
                                    blocs,
                                }: Props) {
     const blocsToRender = blocs || page.blocs || [];
+
+
+    const isValuationPage =
+        currentDomain === 'www.services-immobiliers.ch' &&
+        page.slug?.replace(/^\/|\/$/g, '') === 'estimation';
 
 
     // console.log('PAGE BLOCS', page.slug, page.blocs);
@@ -266,6 +272,8 @@ export function BlocksRenderer({
                         return <PlaceholderBlock key={key} bloc={bloc} />;
                 }
             })}
+
+            {isValuationPage && <ValuationIframe />}
         </>
     );
 }

@@ -2721,7 +2721,7 @@ function PropertyLocationMap({ bien, site }: { bien: CasaqBien; site: CasaqSiteC
                 >
                     {isMapFullscreen ? '×' : (
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M7.75 0.75L14.75 0.75V7.75M14.75 0.75L9.5 6M7.75 14.75H0.75V7.75M0.75 14.75L6 9.5" stroke="#E41745" stroke-width="1.5"/>
+                            <path d="M7.75 0.75L14.75 0.75V7.75M14.75 0.75L9.5 6M7.75 14.75H0.75V7.75M0.75 14.75L6 9.5" stroke="#E41745" strokeWidth="1.5"/>
                         </svg>
                     )}
                 </button>
@@ -2736,7 +2736,7 @@ function PropertyLocationMap({ bien, site }: { bien: CasaqBien; site: CasaqSiteC
                         aria-label="Zoom avant"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
-                            <path d="M6 0L6 12M12 6L0 6" stroke="#E41745" stroke-width="2"/>
+                            <path d="M6 0L6 12M12 6L0 6" stroke="#E41745" strokeWidth="2"/>
                         </svg>
                     </button>
 
@@ -2752,7 +2752,7 @@ function PropertyLocationMap({ bien, site }: { bien: CasaqBien; site: CasaqSiteC
                         aria-label="Zoom arrière"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none">
-                            <path d="M10 1H0" stroke="#E41745" stroke-width="2"/>
+                            <path d="M10 1H0" stroke="#E41745" strokeWidth="2"/>
                         </svg>
                     </button>
                 </div>

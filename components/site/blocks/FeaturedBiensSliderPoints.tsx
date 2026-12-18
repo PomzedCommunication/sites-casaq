@@ -65,25 +65,51 @@ export function FeaturedBiensSliderPoints({ site,
         });
     };
 
+    // const bindMainSwiper = (swiper: SwiperType) => {
+    //     mainSwiperRef.current = swiper;
+    //
+    //     bindNavigation(swiper);
+    //
+    //     if (pointsSwiperRef.current) {
+    //         swiper.controller?.control = pointsSwiperRef.current;
+    //         pointsSwiperRef.current.controller?.control = swiper;
+    //     }
+    // };
+    //
+    // const bindPointsSwiper = (swiper: SwiperType) => {
+    //     pointsSwiperRef.current = swiper;
+    //
+    //     if (mainSwiperRef.current) {
+    //         mainSwiperRef.current.controller?.control = swiper;
+    //         swiper.controller?.control = mainSwiperRef.current;
+    //     }
+    // };
+
+
     const bindMainSwiper = (swiper: SwiperType) => {
         mainSwiperRef.current = swiper;
 
         bindNavigation(swiper);
 
-        if (pointsSwiperRef.current) {
-            swiper.controller.control = pointsSwiperRef.current;
-            pointsSwiperRef.current.controller.control = swiper;
+        const pointsSwiper = pointsSwiperRef.current;
+
+        if (pointsSwiper && swiper.controller && pointsSwiper.controller) {
+            swiper.controller.control = pointsSwiper;
+            pointsSwiper.controller.control = swiper;
         }
     };
 
     const bindPointsSwiper = (swiper: SwiperType) => {
         pointsSwiperRef.current = swiper;
 
-        if (mainSwiperRef.current) {
-            mainSwiperRef.current.controller.control = swiper;
-            swiper.controller.control = mainSwiperRef.current;
+        const mainSwiper = mainSwiperRef.current;
+
+        if (mainSwiper && mainSwiper.controller && swiper.controller) {
+            mainSwiper.controller.control = swiper;
+            swiper.controller.control = mainSwiper;
         }
     };
+
 
     return (
         <div className="featured-biens__slider featured-biens__slider--points">
