@@ -1,4 +1,4 @@
-import type { ListingFilters } from '@/lib/listing/listing-types';
+import type { ListingFilters, ListingDeal } from '@/lib/listing/listing-types';
 import { filtersToApiParams } from '@/lib/listing/listing-url';
 
 export type CasaqPageTemplate =
@@ -144,13 +144,31 @@ export type CasaqPage = {
   ordre: number;
 };
 
+
+
+export type CasaqBlocData = Record<string, unknown> & {
+  nb?: number;
+  mode?: string;
+  bien_ids?: (string | number)[];
+  deal?: ListingDeal;
+  statut?: string;
+};
+
 export type CasaqBloc = {
   type: string;
   ordre: number;
   actif: boolean;
   variant?: string;
-  data: Record<string, unknown>;
+  data: CasaqBlocData;
 };
+
+// export type CasaqBloc = {
+//   type: string;
+//   ordre: number;
+//   actif: boolean;
+//   variant?: string;
+//   data: Record<string, unknown>;
+// };
 
 export type CasaqBien = {
   id: number;
@@ -313,6 +331,7 @@ type GetSiteBiensParams = {
   page?: number;
   perPage?: number;
   deal?: 'SALE' | 'RENT';
+  statut?: string;
   extraParams?: URLSearchParams;
 };
 
@@ -332,7 +351,7 @@ export async function getSiteBiens(
   search.set('domain', domain);
   search.set('page', String(page));
   search.set('per_page', String(perPage));
-  search.set('statut', 'ACTIVE');
+  // search.set('statut', 'ACTIVE');
 
   if (params.deal) {
     search.set('deal', params.deal);
@@ -815,6 +834,39 @@ export async function getSitePropertyCategoriesByIds(
 }
 
 
+
+export async function getBiensForBlock({
+                                         domain,
+                                         bloc,
+                                       }: {
+  domain: string;
+  bloc: CasaqBloc;
+}): Promise<CasaqBien[]> {
+
+  const data = bloc.data;
+  const limit = getLimit(data.nb, 12);
+
+  const response = await getSiteBiensFiltered(
+      domain,
+      {
+        page: 1,
+        deal: data.deal,
+        statut: data.statut || 'ACTIVE',
+      },
+      {
+        perPage: limit,
+      }
+  );
+
+  return response.data;
+}
+
+
+function getLimit(value: unknown, fallback: number): number {
+  const nb = Number(value || fallback);
+  if (!Number.isFinite(nb)) return fallback;
+  return Math.max(1, Math.min(12, nb));
+}
 
 
 

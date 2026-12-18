@@ -357,6 +357,9 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
     const isListingPage = pageNeedsBiens(page);
     const listingDeal = resolveListingDeal(page, slugParts);
 
+
+    // console.log('chat', listingDeal);
+
     const resolvedInitialFilters: ListingFilters = {
         ...initialFilters,
         page: pageNumber,
@@ -365,6 +368,8 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
     if (!resolvedInitialFilters.deal && listingDeal) {
         resolvedInitialFilters.deal = listingDeal;
     }
+
+    // console.log('chat2', resolvedInitialFilters, isListingPage);
 
     const biensResponse = isListingPage
         ? await getSiteBiensFiltered(
@@ -375,6 +380,8 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
             },
         )
         : emptyBiensResponse;
+
+    // console.log('chat bien', biensResponse)
 
     const availableFilters = isListingPage
         ? await getSiteBiensAvailableFilters(domain, resolvedInitialFilters)

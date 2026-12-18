@@ -1,3 +1,6 @@
+'use client';
+
+
 import type { CasaqBien } from '@/lib/casaq';
 import { BienCard } from '@/components/site/listings/BienCard';
 

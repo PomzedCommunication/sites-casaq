@@ -262,6 +262,8 @@ export function filtersToApiParams(filters: ListingFilters): URLSearchParams {
 
   if (filters.deal) params.set('deal', filters.deal);
 
+  if (filters.statut) params.set('statut', filters.statut);
+
   const categorySlug = normalizeCategorySlug(filters.categoryParent);
 
   if (categorySlug) {

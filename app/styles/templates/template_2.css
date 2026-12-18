@@ -2134,6 +2134,25 @@ body:has(.listing-more-filters){
 
 
 
+.sold_properties .featured-bien-card__image-wrap::after{
+    background-color: var(--site-agency);
+    color: var(--site-white);
+    border-radius: 0;
+    padding: 9px 16px 10px;
+}
+
+.sold_properties .featured-bien-card .featured-bien-card__image-wrap::after {
+    top: unset;
+    bottom: 0;
+    right: 0;
+}
+
+.sold_properties .featured-bien-card:hover .featured-bien-card__image {
+    transform: unset;
+}
+
+
+
 /* Responsive */
 
 @media (max-width: 1400px) {

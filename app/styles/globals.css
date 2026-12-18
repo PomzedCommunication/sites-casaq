@@ -1488,3 +1488,38 @@ img {
 .contain_code{
   min-height: 60svh;
 }
+
+
+
+.sold_properties .featured-bien-card__favorite{
+  display: none;
+}
+
+.sold_properties .featured-bien-card__link-full{
+  pointer-events: none;
+}
+
+.images_grayscale .featured-bien-card__link-full .featured-bien-card__image-wrap img{
+  filter: grayscale(0.9);
+}
+
+
+.bien-card__badge{
+  font-size: 14px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+
+
+.sold_properties .featured-bien-card__image-wrap::after{
+  font-size: 14px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  content: "Vendu";
+}

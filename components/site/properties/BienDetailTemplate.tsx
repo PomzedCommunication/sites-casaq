@@ -83,6 +83,9 @@ export function BienDetailTemplate({
 
 
     if (site.template_key === "template_2"){
+
+        // console.log(getVisitContact(bien), bien);
+
         return(
             <main className="property-detail">
 
@@ -2151,7 +2154,16 @@ function formatMoney(value: unknown): string | null {
         return String(value);
     }
 
-    return `CHF ${new Intl.NumberFormat('fr-CH').format(number)}.-`;
+    // return `CHF ${new Intl.NumberFormat('fr-CH').format(number)}.-`;
+
+    const formatted = new Intl.NumberFormat('fr-CH', {
+        maximumFractionDigits: 0,
+        useGrouping: false,
+    }).format(number);
+
+    const grouped = formatted.replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+
+    return `CHF ${grouped}.-`;
 }
 function htmlToText(value?: string | null): string | null {
     if (!value) {
@@ -2890,7 +2902,11 @@ function HtmlBlock({ value }: { value?: string | null }) {
 }
 
 function ContactCard({ bien, domain, site, documents }: { bien: CasaqBien; domain: string; site: CasaqSiteConfig;  documents: CasaqDocs[]; }) {
+    // console.log(bien);
+
     const contact = getVisitContact(bien);
+
+    // console.log('test contact', contact);
 
     if (!contact) {
         return null;
@@ -3082,7 +3098,7 @@ function getVisitContact(bien: CasaqBien): {
         } | null;
     }).contact_visite;
 
-    // console.log('contact: ', bien);
+    // console.log('contact: ', contact);
 
     if (!contact) {
         return null;

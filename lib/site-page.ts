@@ -4,7 +4,7 @@ const BIENS_BLOCK_TYPES = [
   'biens',
   'biens_listing',
   'featured_biens',
-    'properties_list',
+  'properties_list',
 ];
 
 export function getPageDeal(page: CasaqPage): 'SALE' | 'RENT' | undefined {
@@ -16,26 +16,17 @@ export function getPageDeal(page: CasaqPage): 'SALE' | 'RENT' | undefined {
     return 'RENT';
   }
 
-  // const biensBloc = page.blocs.find((bloc) =>
-  //     ['biens', 'biens_listing', 'featured_biens', 'properties_list'].includes(bloc.type),
-  // );
-  //
-  // console.log('deal:', biensBloc?.data);
-  //
-  // const deal = biensBloc?.data?.deal;
-  //
-  // if (deal === 'SALE' || deal === 'RENT') {
-  //   return deal;
-  // }
+
 
 
   const deals = page.blocs
       .filter((bloc) =>
-          ['biens', 'biens_listing', 'featured_biens', 'properties_list'].includes(
+          ['biens', 'biens_listing', 'featured_biens', 'properties_list', 'sold_properties'].includes(
               bloc.type,
           ),
       )
       .map((bloc) => bloc.data?.deal)
+      // .map((bloc) => bloc.type === 'sold_properties' ? 'SALE' : bloc.data?.deal,)
       .filter(
           (deal): deal is 'SALE' | 'RENT' =>
               deal === 'SALE' || deal === 'RENT',
@@ -52,7 +43,7 @@ export function getPageDeal(page: CasaqPage): 'SALE' | 'RENT' | undefined {
 
 export function getPageBiensLimit(page: CasaqPage): number {
   const biensBloc = page.blocs.find((bloc) =>
-      ['biens', 'biens_listing', 'featured_biens', 'properties_list'].includes(bloc.type),
+      ['biens', 'biens_listing', 'featured_biens', 'properties_list', 'sold_properties'].includes(bloc.type),
   );
 
   const nb = Number(biensBloc?.data?.nb || 12);

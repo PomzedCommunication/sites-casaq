@@ -8,6 +8,8 @@ import { FavoriteButton } from '@/components/site/favorites/FavoriteButton';
 import { parseSiteHtml } from '@/lib/site-html';
 import { FeaturedBiensSlider } from './FeaturedBiensSlider';
 import { FeaturedBiensSliderPoints } from './FeaturedBiensSliderPoints';
+import { getSiteBiensFiltered } from '@/lib/casaq';
+import type { ListingDeal } from '@/lib/listing/listing-types';
 
 import { FeaturedBienCard  } from '@/components/site/listings/FeaturedBienCard';
 
@@ -29,6 +31,7 @@ type Data = {
     mode?: 'manual' | 'auto';
     bien_ids?: Array<number | string>;
     nb?: number;
+    statut?: string;
     cta?: {
         label?: string;
         url?: string;
@@ -61,10 +64,25 @@ export async function FeaturedBiensBlock({
     });
 
 
+    let class_vendu = '';
+
+    if (bloc.type === "sold_properties"){
+        class_vendu += ' sold_properties';
+    }
+
+    if (bloc.data.images_grayscale === true){
+        class_vendu += ' images_grayscale';
+    }
+
+
+
+    // console.log('carrousel', selectedBiens);
+
+
     if (!selectedBiens.length) return null;
 
     return (
-        <section className={`section pd-l-r featured-biens featured-biens--${variant}`}>
+        <section className={`section pd-l-r featured-biens featured-biens--${variant} ${class_vendu}`}>
             <div className="container">
 
                 <div className="section-heading section-heading--with-action">
@@ -120,6 +138,45 @@ export async function FeaturedBiensBlock({
 }
 
 // ─── Fetch ────────────────────────────────────────────────────────────────────
+//
+// async function getFeaturedBiens({
+//                                     domain,
+//                                     pageBiens,
+//                                     data,
+//                                     isCarousel,
+//                                 }: {
+//     domain: string;
+//     pageBiens: CasaqBien[];
+//     data: Data;
+//     isCarousel: boolean;
+// }): Promise<CasaqBien[]> {
+//     const limit = isCarousel
+//         ? 12
+//         : getLimit(data.nb, data.mode === 'manual' ? 12 : 6);
+//
+//     let biens: CasaqBien[];
+//
+//     if (data.mode === 'manual' && Array.isArray(data.bien_ids) && data.bien_ids.length) {
+//         const ids = data.bien_ids.map((id) => String(id));
+//         const fetched = await getSiteBiensByIds(domain, ids);
+//         return fetched
+//             .sort((a, b) => ids.indexOf(String(a.id)) - ids.indexOf(String(b.id)))
+//             .slice(0, limit);
+//     } else {
+//         biens = pageBiens;
+//     }
+//
+//     console.log("biens", pageBiens, data);
+//
+//     if (data.deal) {
+//         biens = biens.filter((bien) => bien.deal === data.deal);
+//     }
+//
+//     return biens.slice(0, limit);
+//
+//     // return pageBiens.slice(0, limit);
+// }
+
 
 async function getFeaturedBiens({
                                     domain,
@@ -132,32 +189,61 @@ async function getFeaturedBiens({
     data: Data;
     isCarousel: boolean;
 }): Promise<CasaqBien[]> {
+
     const limit = isCarousel
         ? 12
         : getLimit(data.nb, data.mode === 'manual' ? 12 : 6);
 
     let biens: CasaqBien[];
 
+
+    // Sélection manuelle : on conserve le fonctionnement existant
     if (data.mode === 'manual' && Array.isArray(data.bien_ids) && data.bien_ids.length) {
+
         const ids = data.bien_ids.map((id) => String(id));
         const fetched = await getSiteBiensByIds(domain, ids);
-        return fetched
-            .sort((a, b) => ids.indexOf(String(a.id)) - ids.indexOf(String(b.id)))
-            .slice(0, limit);
+
+        biens = fetched.sort(
+            (a, b) => ids.indexOf(String(a.id)) - ids.indexOf(String(b.id))
+        );
+
+    } else if (data.statut) {
+
+        const deal: ListingDeal | undefined =
+            data.deal === 'SALE' || data.deal === 'RENT'
+                ? data.deal
+                : undefined;
+
+        // Statut renseigné : nouvelle récupération depuis l'API
+        const response = await getSiteBiensFiltered(
+            domain,
+            {
+                page: 1,
+               deal,
+                statut: data.statut,
+            },
+            {
+                perPage: limit,
+            }
+        );
+
+        biens = response.data;
+
     } else {
+
+        // Aucun statut : on conserve la liste commune
         biens = pageBiens;
     }
 
-    // console.log("biens", pageBiens, data.deal);
-
+    // Filtre deal
     if (data.deal) {
         biens = biens.filter((bien) => bien.deal === data.deal);
     }
 
     return biens.slice(0, limit);
-
-    // return pageBiens.slice(0, limit);
 }
+
+
 
 // ─── Type sérialisé pour le client component ──────────────────────────────────
 

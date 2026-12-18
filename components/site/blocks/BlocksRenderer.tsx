@@ -65,6 +65,9 @@ export function BlocksRenderer({
 
 
     // console.log('PAGE BLOCS', page.slug, page.blocs);
+    //
+    // console.log('biens',biens);
+
     // console.log('PROP BLOCS', blocs);
     // console.log('BLOCS RENDERED BEFORE FILTER', blocsToRender);
     // console.log('BLOCS RENDERED AFTER FILTER', blocsToRender.filter((bloc) => bloc.actif !== false));
@@ -137,6 +140,18 @@ export function BlocksRenderer({
                             previewDomain={previewDomain}
                         />);
                     case 'featured_biens':
+                        return (
+                            <FeaturedBiensBlock
+                                key={key}
+                                bloc={bloc}
+                                site={site}
+                                biens={biens}
+                                currentDomain={currentDomain}
+                                previewDomain={previewDomain}
+                            />
+                        );
+
+                    case 'sold_properties':
                         return (
                             <FeaturedBiensBlock
                                 key={key}

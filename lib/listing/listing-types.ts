@@ -15,6 +15,7 @@ export type ListingView = 'grid' | 'map';
 
 export type ListingFilters = {
   deal?: ListingDeal;
+  statut?: string;
 
   category?: string;
   categoryParent?: string;

@@ -42,6 +42,10 @@ export function FeaturedBiensSliderPoints({ site,
 
     const bindNavigation = (swiper: SwiperType) => {
         setTimeout(() => {
+            if (!swiper || !swiper.params) {
+                return;
+            }
+
             if (!prevRef.current || !nextRef.current) {
                 return;
             }
@@ -58,6 +62,10 @@ export function FeaturedBiensSliderPoints({ site,
 
             navigation.prevEl = prevRef.current;
             navigation.nextEl = nextRef.current;
+
+            if (!swiper.navigation) {
+                return;
+            }
 
             swiper.navigation.destroy();
             swiper.navigation.init();

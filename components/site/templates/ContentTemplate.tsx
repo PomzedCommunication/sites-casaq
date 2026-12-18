@@ -18,6 +18,8 @@ export function ContentTemplate({
                                     currentDomain,
                                     previewDomain,
                                 }: Props) {
+
+    console.log('test chat');
     return (
         <BlocksRenderer
             site={site}
